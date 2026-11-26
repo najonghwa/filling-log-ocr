@@ -1,0 +1,11 @@
+# 개인/회사 데이터 — 올리지 않음
+data/
+samples/
+*.xlsx
+
+# 환경
+.venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+.claude/

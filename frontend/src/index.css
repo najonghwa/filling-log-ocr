@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", "Pretendard Variable", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --color-brand-50: #eef5fd;
+  --color-brand-100: #d7e7fa;
+  --color-brand-500: #2a78d6;
+  --color-brand-600: #1f64b9;
+  --color-brand-700: #1a5196;
+  --color-ink: #0f172a;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; font-feature-settings: "tnum"; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .14s ease-out; }
