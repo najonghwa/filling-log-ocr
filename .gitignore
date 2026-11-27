@@ -10,3 +10,4 @@ __pycache__/
 frontend/node_modules/
 .claude/
 screenshots/
+publish.bat
