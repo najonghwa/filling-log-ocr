@@ -143,7 +143,7 @@ export default function Dashboard() {
                 <XAxis dataKey="d" tick={AXIS} tickLine={false} axisLine={{ stroke: "#e2e8f0" }} />
                 <YAxis tick={AXIS} tickLine={false} axisLine={false} width={44} />
                 <Tooltip cursor={{ fill: "#f1f5f9" }} content={<Tip unit="kg" extra={(p: { cans: number }) => `${p.cans}캔`} labelKey="date" />} />
-                <Bar dataKey="kg" fill={SERIES} radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar isAnimationActive={false} dataKey="kg" fill={SERIES} radius={[4, 4, 0, 0]} maxBarSize={36} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -157,7 +157,7 @@ export default function Dashboard() {
                 <XAxis type="number" tick={AXIS} tickLine={false} axisLine={false} />
                 <YAxis type="category" dataKey="name" tick={{ ...AXIS, fill: "#334155" }} tickLine={false} axisLine={false} width={64} />
                 <Tooltip cursor={{ fill: "#f1f5f9" }} content={<Tip unit="kg" extra={(p: { cans: number }) => `${p.cans}캔`} labelKey="name" />} />
-                <Bar dataKey="kg" fill={SERIES} radius={[0, 4, 4, 0]} maxBarSize={26} />
+                <Bar isAnimationActive={false} dataKey="kg" fill={SERIES} radius={[0, 4, 4, 0]} maxBarSize={26} />
               </BarChart>
             </ResponsiveContainer>
           </div>

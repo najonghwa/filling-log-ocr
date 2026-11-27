@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = APP_DIR / "data"
+# 기본은 프로그램 폴더의 data/. 환경변수 FILLING_DATA_DIR 로 바꿀 수 있음 (데모·테스트용)
+DATA_DIR = Path(os.environ.get("FILLING_DATA_DIR") or APP_DIR / "data")
 IMAGE_DIR = DATA_DIR / "images"
 SETTINGS_PATH = DATA_DIR / "settings.json"
 

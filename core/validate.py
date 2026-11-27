@@ -56,11 +56,44 @@ def to_jamo(s: str) -> str:
     return "".join(out)
 
 
-def jamo_similarity(a: str, b: str) -> float:
-    ja, jb = to_jamo(a), to_jamo(b)
-    if not ja or not jb:
+# 손글씨에서 서로 헷갈리기 쉬운 자모 묶음 (같은 묶음이면 부분 점수)
+_LOOKALIKE = [
+    set("ㅗㅛㅜㅠㅡ"), set("ㅏㅑㅓㅕㅣ"), set("ㅐㅒㅔㅖ"), set("ㅘㅙㅚㅝㅞㅟㅢ"),
+    set("ㅁㅇㅂㅎ"), set("ㄱㅋㄲ"), set("ㄴㄷㄹㅌ"), set("ㅅㅈㅊㅆㅉ"), set("ㅂㅍㅃ"),
+]
+
+
+def _jamo_sim(x: str, y: str) -> float:
+    if x == y:
+        return 1.0
+    if not x or not y:
         return 0.0
-    return SequenceMatcher(None, ja, jb).ratio()
+    return 0.6 if any(x in g and y in g for g in _LOOKALIKE) else 0.0
+
+
+def _split(ch: str):
+    c = ord(ch) - 0xAC00
+    if not 0 <= c <= 11171:
+        return None
+    return _CHO[c // 588], _JUNG[(c % 588) // 28], _JONG[c % 28]
+
+
+def _syllable_sim(a: str, b: str) -> float:
+    sa, sb = _split(a), _split(b)
+    if sa is None or sb is None:
+        return 1.0 if a == b else 0.0
+    return 0.4 * _jamo_sim(sa[0], sb[0]) + 0.35 * _jamo_sim(sa[1], sb[1]) + 0.25 * _jamo_sim(sa[2], sb[2])
+
+
+def jamo_similarity(a: str, b: str) -> float:
+    """이름 유사도 0~1. 글자 수가 같으면 음절끼리 초성·중성·종성을 비교(닮은꼴 자모는 부분 점수),
+    다르면 자모 나열 전체를 비교."""
+    a, b = re.sub(r"\s", "", a or ""), re.sub(r"\s", "", b or "")
+    if not a or not b:
+        return 0.0
+    if len(a) == len(b):
+        return sum(_syllable_sim(x, y) for x, y in zip(a, b)) / len(a)
+    return SequenceMatcher(None, to_jamo(a), to_jamo(b)).ratio()
 
 
 def match_name(raw: str, settings: dict) -> dict:
